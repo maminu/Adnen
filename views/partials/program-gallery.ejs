@@ -1,0 +1,20 @@
+<div class="gallery" data-gallery id="<%= idPrefix %>-gallery">
+  <div class="gallery__slides">
+    <% images.forEach(function(img, i) { %>
+      <div class="gallery__slide<%= i === 0 ? ' gallery__slide--active' : '' %>" data-index="<%= i %>">
+        <img src="<%= img.src %>" alt="<%= img.alt %>" loading="lazy" />
+      </div>
+    <% }); %>
+  </div>
+
+  <button type="button" class="gallery__arrow gallery__arrow--prev" aria-label="Previous image">&#8249;</button>
+  <button type="button" class="gallery__arrow gallery__arrow--next" aria-label="Next image">&#8250;</button>
+
+  <div class="gallery__dots">
+    <% images.forEach(function(img, i) { %>
+      <button type="button" class="gallery__dot<%= i === 0 ? ' gallery__dot--active' : '' %>" data-index="<%= i %>" aria-label="Show image <%= i + 1 %>"></button>
+    <% }); %>
+  </div>
+
+  <div class="gallery__counter"><span data-counter-current>1</span> / <%= images.length %></div>
+</div>

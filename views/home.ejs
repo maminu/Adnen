@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/head', { title: 'Home' }) %>
+</head>
+<body>
+<%- include('partials/nav', { active: 'home' }) %>
+
+<section class="hero">
+  <div class="hero__inner">
+    <div>
+      <div class="badge">Registered Charity &middot; England &amp; Wales</div>
+      <h1 class="hero__title">Relief and Education for Northeast Nigeria</h1>
+      <p class="hero__lead">ADNEN funds trusted local organisations working to relieve poverty and advance education for communities in Northeast Nigeria, including those displaced by conflict.</p>
+      <div class="hero__ctas">
+        <a href="/donate" class="btn btn--green">Donate</a>
+        <a href="/get-involved" class="btn btn--outline-dark">Get Involved</a>
+      </div>
+    </div>
+    <div class="hero__image">
+      <img src="/assets/logo.png" alt="ADNEN emblem" />
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section__inner">
+    <div class="section__intro">
+      <div class="eyebrow eyebrow--gold">Our Objects</div>
+      <h2 class="section__heading">Two Ways We Support Communities</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card__number card__number--green">1</div>
+        <h3 class="card__title">Relief of Poverty</h3>
+        <p class="card__text">We provide grants to organisations operating in Northeast Nigeria so they can procure food packages, healthcare and medical supplies, personal care items, and other essentials for those in need &mdash; particularly people displaced by conflict.</p>
+      </div>
+      <div class="card">
+        <div class="card__number card__number--gold">2</div>
+        <h3 class="card__title">Advancement of Education</h3>
+        <p class="card__text">We support schools for school-aged children in Northeast Nigeria with books, teaching materials, and the practical resources they need to keep operating.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="cta-band__inner">
+    <h2 class="cta-band__title">Every Grant Reaches a Partner Already on the Ground</h2>
+    <p class="cta-band__text">We work through organisations already operating in Northeast Nigeria &mdash; putting local knowledge and existing trust to work for communities in need.</p>
+    <a href="/programs" class="btn btn--gold">See our programs</a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+<script src="/js/nav.js"></script>
+</body>
+</html>

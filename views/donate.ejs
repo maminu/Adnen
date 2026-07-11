@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/head', { title: 'Donate' }) %>
+</head>
+<body>
+<%- include('partials/nav', { active: 'donate' }) %>
+
+<section class="page-hero">
+  <div class="page-hero__inner page-hero__inner--narrow">
+    <div class="eyebrow eyebrow--gold">Donate</div>
+    <h1 class="page-hero__title">Your Gift Funds Real Relief and Real Classrooms</h1>
+    <p class="page-hero__lead">100% of grants go to organisations already working in Northeast Nigeria, overseen by our trustees against our charitable objects.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="donate-notice">
+    <p><strong>Online donations aren't active yet — coming soon.</strong> We're setting up secure card payments now. In the meantime, please <a href="/contact">contact us</a> to arrange your gift directly.</p>
+  </div>
+
+  <div class="donate-panels">
+    <div class="donate-panel donate-panel--blue">
+      <h2 class="donate-panel__heading">Monthly Donation</h2>
+      <p class="donate-panel__subheading">An ongoing gift, billed monthly by Stripe, cancel anytime.</p>
+      <div class="donate-panel__options">
+        <% donationLinks.monthly.forEach(function(opt) { %>
+          <% if (opt.url) { %>
+            <a href="<%= opt.url %>" target="_blank" rel="noopener" class="donate-btn donate-btn--blue<%= opt.custom ? ' donate-btn--outline' : '' %>"><%= opt.label %></a>
+          <% } else { %>
+            <span class="donate-btn donate-btn--blue donate-btn--disabled<%= opt.custom ? ' donate-btn--outline' : '' %>" title="Stripe Payment Link not set up yet"><%= opt.label %></span>
+          <% } %>
+        <% }); %>
+      </div>
+    </div>
+
+    <div class="donate-panel donate-panel--green">
+      <h2 class="donate-panel__heading">One-Off Donation</h2>
+      <p class="donate-panel__subheading">A single gift, processed securely by Stripe.</p>
+      <div class="donate-panel__options">
+        <% donationLinks.oneOff.forEach(function(opt) { %>
+          <% if (opt.url) { %>
+            <a href="<%= opt.url %>" target="_blank" rel="noopener" class="donate-btn donate-btn--green<%= opt.custom ? ' donate-btn--outline' : '' %>"><%= opt.label %></a>
+          <% } else { %>
+            <span class="donate-btn donate-btn--green donate-btn--disabled<%= opt.custom ? ' donate-btn--outline' : '' %>" title="Stripe Payment Link not set up yet"><%= opt.label %></span>
+          <% } %>
+        <% }); %>
+      </div>
+    </div>
+  </div>
+
+  <div class="donate-alt">
+    <p>Prefer bank transfer, a cheque, or to arrange a gift another way? <a href="/contact">Contact us</a> and we'll arrange it.</p>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+<script src="/js/nav.js"></script>
+</body>
+</html>

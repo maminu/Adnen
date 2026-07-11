@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/head', { title: 'Contact' }) %>
+</head>
+<body>
+<%- include('partials/nav', { active: 'contact' }) %>
+
+<section class="page-hero">
+  <div class="page-hero__inner page-hero__inner--narrow">
+    <div class="eyebrow eyebrow--gold">Contact</div>
+    <h1 class="page-hero__title">We'd Love to Hear from You</h1>
+    <p class="page-hero__lead">Questions about our work, partnership enquiries, or ways to get involved &mdash; reach out below.</p>
+  </div>
+</section>
+
+<section class="section section--contact">
+  <div class="contact-grid">
+    <div>
+      <h2 class="contact-details__heading">Details</h2>
+      <div class="contact-details">
+        <div>
+          <div class="contact-details__label">Email</div>
+          <a href="mailto:info@adnen.org.uk" class="contact-details__email">info@adnen.org.uk</a>
+        </div>
+        <div>
+          <div class="contact-details__label">Registered office</div>
+          <div class="contact-details__value">England, United Kingdom</div>
+        </div>
+        <div>
+          <div class="contact-details__label">Status</div>
+          <div class="contact-details__value">Registered Charitable Incorporated Organisation (CIO)</div>
+        </div>
+        <div>
+          <div class="contact-details__label">Charity number</div>
+          <div class="contact-details__value">1212055</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-card">
+      <form id="contact-form" class="contact-form" data-contact-form>
+        <div class="contact-form__field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your full name" required />
+        </div>
+        <div class="contact-form__field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required />
+        </div>
+        <div class="contact-form__field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="How can we help?" required></textarea>
+        </div>
+        <button type="submit" class="btn btn--green btn--block btn--large">Send message</button>
+        <p class="contact-form__note" data-contact-error style="display:none;">Something went wrong sending your message &mdash; please email us directly at info@adnen.org.uk.</p>
+      </form>
+
+      <div class="contact-confirm" data-contact-confirm style="display:none;">
+        <div class="contact-confirm__check">&#10003;</div>
+        <h3 class="contact-confirm__heading">Thank You</h3>
+        <p class="contact-confirm__text">Your message has been sent. We'll get back to you at <span data-contact-confirm-email></span> soon.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+<script src="/js/nav.js"></script>
+<script src="/js/contact.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/head', { title: 'About' }) %>
+</head>
+<body>
+<%- include('partials/nav', { active: 'about' }) %>
+
+<section class="page-hero">
+  <div class="page-hero__inner">
+    <div class="eyebrow eyebrow--gold">About ADNEN</div>
+    <h1 class="page-hero__title">Action For Development in North-Eastern Nigeria</h1>
+    <p class="page-hero__lead">ADNEN is a Charitable Incorporated Organisation (CIO), registered charity number 1212055, with its principal office in England, established to relieve poverty and advance education for communities in Northeast Nigeria.</p>
+  </div>
+</section>
+
+<section class="section section--narrow">
+  <div class="prose">
+    <h2 class="prose__heading">Our Purpose</h2>
+    <p class="prose__text">Northeast Nigeria has faced years of conflict and displacement, leaving many families without reliable access to food, healthcare, and basic services, and many children without the resources they need to learn. ADNEN exists to channel support to the people and institutions closest to these needs.</p>
+    <p class="prose__text">Rather than run programs directly on the ground, we work by funding organisations already operating in the region &mdash; giving grants that let them purchase essential items and services they could not otherwise afford.</p>
+  </div>
+</section>
+
+<section class="section section--narrow section--top-none">
+  <div class="prose">
+    <h2 class="prose__heading">Our Objects</h2>
+    <div class="objects-list">
+      <div class="object-card object-card--green">
+        <h3 class="object-card__title">1. Prevention and Relief of Poverty</h3>
+        <p class="object-card__text">The prevention and relief of poverty, and relief to those in need in Northeast Nigeria &mdash; particularly, but not exclusively, those displaced by conflict &mdash; through grants to organisations operating in the region to procure essential items and services, including food packages, access to healthcare and medical supplies, personal care items, medical treatment, and any other resources identified by the trustees as necessary to meet a basic standard of living.</p>
+      </div>
+      <div class="object-card object-card--gold">
+        <h3 class="object-card__title">2. Advancement of Education</h3>
+        <p class="object-card__text">To advance the education of school-aged children in Northeast Nigeria through the provision of books, teaching materials, and any other practical support schools require to fully operate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band cta-band--compact">
+  <div class="cta-band__inner cta-band__inner--narrow">
+    <h2 class="cta-band__title cta-band__title--small">Governed with Care</h2>
+    <p class="cta-band__text cta-band__text--small">ADNEN is registered as a Charitable Incorporated Organisation, with trustees overseeing every grant to ensure it serves our stated objects.</p>
+    <a href="/programs" class="btn btn--gold">See our programs</a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+<script src="/js/nav.js"></script>
+</body>
+</html>

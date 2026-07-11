@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/head', { title: 'Get Involved' }) %>
+</head>
+<body>
+<%- include('partials/nav', { active: 'get-involved' }) %>
+
+<section class="page-hero">
+  <div class="page-hero__inner">
+    <div class="eyebrow eyebrow--gold">Get Involved</div>
+    <h1 class="page-hero__title">There Are Several Ways to Support Our Work</h1>
+    <p class="page-hero__lead">Whether you can give funds, time, or a professional skill, ADNEN can put it to work for communities in Northeast Nigeria.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="grid-3">
+    <div class="involve-card">
+      <h3 class="involve-card__title">Donate</h3>
+      <p class="involve-card__text">A financial gift funds grants that provide food, healthcare, medical supplies and education materials directly to organisations on the ground.</p>
+      <a href="/donate" class="btn btn--green btn--block">Donate now</a>
+    </div>
+    <div class="involve-card">
+      <h3 class="involve-card__title">Volunteer Your Time</h3>
+      <p class="involve-card__text">We occasionally need help with fundraising, communications, research and administration. Tell us about your skills and availability.</p>
+      <a href="/contact" class="btn btn--outline-dark btn--block">Get in touch</a>
+    </div>
+    <div class="involve-card">
+      <h3 class="involve-card__title">Partner with Us</h3>
+      <p class="involve-card__text">If your organisation operates in Northeast Nigeria and shares our objects, we'd like to hear about your work and how a grant could help.</p>
+      <a href="/contact" class="btn btn--outline-dark btn--block">Contact us</a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+<script src="/js/nav.js"></script>
+</body>
+</html>

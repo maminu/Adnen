@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/head', { title: 'Programs' }) %>
+</head>
+<body>
+<%- include('partials/nav', { active: 'programs' }) %>
+
+<section class="page-hero">
+  <div class="page-hero__inner">
+    <div class="eyebrow eyebrow--gold">Programs</div>
+    <h1 class="page-hero__title">Programs We Have Undertaken</h1>
+    <p class="page-hero__lead">A look at grants ADNEN has made to partner organisations working in Northeast Nigeria.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="programs-list">
+    <% programs.forEach(function(program) { %>
+      <div class="program-row<%= program.reverse ? ' program-row--reverse' : '' %>">
+        <div class="program-row__media">
+          <div class="program-row__gallery-wrap">
+            <%- include('partials/program-gallery', { idPrefix: program.id, images: program.images }) %>
+          </div>
+          <% if (program.caption) { %>
+            <p class="program-row__caption"><%- program.caption %></p>
+          <% } %>
+        </div>
+        <div class="program-row__text">
+          <div class="program-row__label"><%- program.location %> &middot; <%= program.category %></div>
+          <h2 class="program-row__title"><%= program.title %></h2>
+          <% program.paragraphs.forEach(function(p) { %>
+            <p class="program-row__paragraph"><%- p %></p>
+          <% }); %>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+</section>
+
+<section class="section section--cta-wrap">
+  <div class="cta-box">
+    <h2 class="cta-box__title">Working with a Partner Organisation in the Region?</h2>
+    <p class="cta-box__text">We're always keen to hear from organisations operating in Northeast Nigeria who share our objects.</p>
+    <a href="/contact" class="btn btn--gold">Get in touch</a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+<script src="/js/nav.js"></script>
+<script src="/js/gallery.js"></script>
+</body>
+</html>

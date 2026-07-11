@@ -1,0 +1,39 @@
+<%
+const navLinks = [
+  { key: 'home', label: 'Home', href: '/' },
+  { key: 'about', label: 'About', href: '/about' },
+  { key: 'programs', label: 'Programs', href: '/programs' },
+  { key: 'get-involved', label: 'Get Involved', href: '/get-involved' },
+  { key: 'contact', label: 'Contact', href: '/contact' },
+];
+%>
+<nav class="site-nav">
+  <div class="site-nav__row">
+    <a href="/" class="site-nav__brand">
+      <img src="/assets/logo.png" alt="ADNEN logo" class="site-nav__logo" />
+      <span class="site-nav__brandtext">
+        <span class="site-nav__name">ADNEN</span>
+        <span class="site-nav__tagline">Action for Development in North-Eastern Nigeria</span>
+      </span>
+    </a>
+
+    <div class="site-nav__links">
+      <% navLinks.forEach(function(link) { %>
+        <a href="<%= link.href %>" class="site-nav__link<%= active === link.key ? ' site-nav__link--active' : '' %>"><%= link.label %></a>
+      <% }); %>
+      <a href="/donate" class="btn btn--gold site-nav__donate">Donate</a>
+    </div>
+
+    <button type="button" class="site-nav__burger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="site-nav__dropdown">
+    <% navLinks.forEach(function(link) { %>
+      <a href="<%= link.href %>" class="site-nav__dropdown-link<%= active === link.key ? ' site-nav__link--active' : '' %>"><%= link.label %></a>
+    <% }); %>
+    <a href="/donate" class="btn btn--gold site-nav__dropdown-donate">Donate</a>
+  </div>
+</nav>
+<div class="site-nav__spacer"></div>
