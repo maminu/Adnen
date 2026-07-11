@@ -75,6 +75,30 @@ deploy, consider adding a headless CMS or a JSON/Markdown content source.
 Remember to set the `STRIPE_LINK_*` env vars on the host too (see the Donate page
 section above) — without them every donate button renders disabled.
 
+### Deploying via cPanel (Git™ Version Control + Node.js App Manager)
+
+cPanel's Git tool clones this repo into its own folder (typically
+`~/repositories/Adnen/`), which is *not* the same folder the Node.js App Manager
+serves from (e.g. `~/adnen.org.uk/`). The `.cpanel.yml` file in this repo bridges
+that gap using cPanel's built-in deployment mechanism:
+
+1. In **Git™ Version Control**, clone `https://github.com/maminu/Adnen.git`
+   (the default repository path, e.g. `~/repositories/Adnen`, is fine — it
+   doesn't need to match the app root).
+2. Open that repo's **Manage** page → **Pull or Deploy** tab → click
+   **"Deploy HEAD Commit"**. This runs the tasks in `.cpanel.yml`, which copy
+   `server.js`, `package.json`, `views/`, `public/`, `data/`, etc. straight into
+   `/home/adnenorg/adnen.org.uk/` (adjust that path in `.cpanel.yml` if your
+   cPanel username or domain folder differs).
+3. In **Setup Node.js App**, point Application root at `adnen.org.uk` with
+   startup file `server.js`, then click **Run NPM Install** (it'll now find
+   `package.json`) and add your environment variables.
+4. **Restart** the app.
+
+For future updates: push to GitHub → go back to the repo's **Pull or Deploy**
+tab → **Pull** (fetches the new commit) → **Deploy HEAD Commit** (re-runs the
+copy tasks) → **Restart** the Node.js app.
+
 ## Project structure
 
 ```
